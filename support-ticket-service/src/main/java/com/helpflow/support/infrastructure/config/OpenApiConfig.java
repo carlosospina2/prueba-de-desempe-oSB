@@ -1,4 +1,4 @@
-﻿package com.helpflow.support.infrastructure.config;
+package com.helpflow.support.infrastructure.config;
 
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;

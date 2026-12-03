@@ -1,14 +1,11 @@
-version: '3.9'
-
 services:
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_DB: helpflow
       POSTGRES_USER: helpflow
-      POSTGRES_PASSWORD: helpflow_dev
-    ports:
-      - "5432:5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -19,23 +16,23 @@ services:
 
   technician-dispatch-service:
     build: ./technician-dispatch-service
-    ports:
-      - "8081:8081"
+    restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health || exit 1"]
+      test: ["CMD-SHELL", "curl -f http://localhost:8081/actuator/health || exit 1"]
       interval: 15s
       timeout: 5s
       retries: 3
 
   support-ticket-service:
     build: ./support-ticket-service
+    restart: unless-stopped
     ports:
       - "8080:8080"
     environment:
       DATABASE_URL: jdbc:postgresql://db:5432/helpflow
       DATABASE_USER: helpflow
-      DATABASE_PASSWORD: helpflow_dev
-      JWT_SECRET: ${JWT_SECRET:-helpflow-secret-key-minimum-32-characters-here}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
       DISPATCH_URL: http://technician-dispatch-service:8081
     depends_on:
       db:

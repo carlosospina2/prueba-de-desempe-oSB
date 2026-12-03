@@ -8,6 +8,7 @@ RUN mvn -B clean package -DskipTests
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 RUN addgroup -S spring && adduser -S spring -G spring
+RUN apk add --no-cache curl
 COPY --from=builder /workspace/target/*.jar app.jar
 USER spring
 EXPOSE 8081
