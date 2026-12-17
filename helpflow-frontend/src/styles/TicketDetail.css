@@ -1,0 +1,46 @@
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.detail-main { display: flex; flex-direction: column; gap: 1.25rem; }
+.detail-side { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.detail-description {
+  color: var(--color-text);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.detail-dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.5rem;
+}
+.detail-dl > div { display: contents; }
+.detail-dl dt {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  align-self: center;
+}
+.detail-dl dd {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  align-self: center;
+}
+
+.update-form .form-group select,
+.update-form .form-group textarea {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

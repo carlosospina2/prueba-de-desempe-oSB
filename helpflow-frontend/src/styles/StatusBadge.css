@@ -1,0 +1,23 @@
+.badge {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+/* Status */
+.status-open       { background: #dbeafe; color: #1d4ed8; }
+.status-assigned   { background: #ede9fe; color: #6d28d9; }
+.status-progress   { background: #fef3c7; color: #b45309; }
+.status-resolved   { background: #d1fae5; color: #065f46; }
+.status-closed     { background: #f1f5f9; color: #475569; }
+.status-cancelled  { background: #fee2e2; color: #b91c1c; }
+
+/* Priority */
+.priority-low      { background: #f0fdf4; color: #15803d; }
+.priority-medium   { background: #fffbeb; color: #b45309; }
+.priority-high     { background: #fff7ed; color: #c2410c; }
+.priority-critical { background: #fee2e2; color: #991b1b; }
